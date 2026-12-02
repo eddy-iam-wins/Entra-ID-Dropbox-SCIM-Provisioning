@@ -159,6 +159,26 @@ Reviewed and configured the mappings used to synchronize user identity informati
 
 **Why attribute mapping matters:** Incorrect mappings can create identity-data inconsistencies even when the provisioning service reports a successful operation.
 
+
+### User Attribute Mapping Configuration
+
+The following screenshot demonstrates the user attribute mappings configured in Microsoft Entra ID for Dropbox Business provisioning.
+
+![Dropbox User Attribute Mappings](Screenshots/05-Attribute-Mapping/Dropbox-User-Attribute-Mappings.png)
+
+### Group Attribute Mapping Configuration
+
+The following screenshot demonstrates the group attribute mappings used for SCIM group synchronization.
+
+![Dropbox Group Attribute Mappings](Screenshots/05-Attribute-Mapping/Dropbox-Group-Attribute-Mappings.png)
+
+### Attribute Synchronization Verification
+
+The following screenshot provides evidence of the synchronized identity attributes in Dropbox Business.
+
+![SCIM Attribute Verification in Dropbox](Screenshots/05-Attribute-Mapping/SCIM-Attribute-Update-Dropbox-Verified.png)
+
+
 ### Phase 5 — Automated User Provisioning
 
 Validated the creation and synchronization of two test identities:
@@ -169,6 +189,32 @@ Validated the creation and synchronization of two test identities:
 The test verified that user identity attributes from Microsoft Entra ID were synchronized into Dropbox Business.
 
 Validation included confirming that provisioned identities appeared in the target application with the expected attributes.
+
+
+#### Enterprise Application User Assignments
+
+Users were assigned to the Dropbox Business enterprise application in Microsoft Entra ID to establish the provisioning scope.
+
+![Dropbox Enterprise Application User Assignments](Screenshots/06-User-Provisioning/Dropbox-Enterprise-App-User-Assignments.png)
+
+#### Successful SCIM User Provisioning
+
+The provisioning operation for Alex Carter completed successfully.
+
+![Alex Carter SCIM Provisioning Success](Screenshots/06-User-Provisioning/SCIM-Alex-Carter-Provisioning-Success.png)
+
+#### Initial Synchronization Completed
+
+The Microsoft Entra provisioning service completed the initial synchronization cycle.
+
+![Automatic Provisioning Initial Sync Completed](Screenshots/06-User-Provisioning/Automatic-Provisioning-Initial-Sync-Completed.png)
+
+#### Dropbox Business User Verification
+
+Jordan Lee was verified as an active member in Dropbox Business following provisioning.
+
+![Jordan Lee Active Dropbox Member](Screenshots/06-User-Provisioning/Jordan-Lee-Active-Dropbox-Member.png)
+
 
 ### Phase 6 — Group Provisioning
 
@@ -191,6 +237,39 @@ Testing included:
 
 **Final result:** Alex Carter remained the only member of the synchronized test group.
 
+
+#### Group Assignment in Microsoft Entra ID
+
+The SCIM test group was assigned to the Dropbox Business enterprise application to establish the group provisioning scope.
+
+![Dropbox SCIM Group Assignment](Screenshots/07-Group-Provisioning/Dropbox-SCIM-Group-Assignment.png)
+
+#### Successful SCIM Group Provisioning
+
+Microsoft Entra ID successfully provisioned the assigned group to Dropbox Business using SCIM 2.0.
+
+![SCIM Group Provisioning Success](Screenshots/07-Group-Provisioning/SCIM-Group-Provisioning-Success.png)
+
+#### Group Membership Verification
+
+The synchronized group and its membership were verified in the Dropbox Business Admin Console.
+
+![Dropbox SCIM Group Membership Verified](Screenshots/07-Group-Provisioning/Dropbox-SCIM-Group-Membership-Verified.png)
+
+#### Group Membership Removal
+
+Jordan Lee was removed from the test group in Microsoft Entra ID. The provisioning service processed the membership change.
+
+![SCIM Group Membership Removal Success](Screenshots/07-Group-Provisioning/SCIM-Group-Membership-Removal-Success.png)
+
+#### Final Group Membership Verification
+
+The updated group membership was verified in Dropbox Business. Alex Carter remained the only member of the synchronized test group.
+
+![Dropbox Group Membership After Removal](Screenshots/07-Group-Provisioning/Dropbox-Group-Membership-After-Removal.png)
+
+
+
 ### Phase 7 — Identity Lifecycle Management
 
 Tested account deactivation and reactivation using Microsoft Entra ID as the source of identity status.
@@ -212,6 +291,44 @@ Tested account deactivation and reactivation using Microsoft Entra ID as the sou
 
 This demonstrated the ability to manage SaaS account status through the centralized identity provisioning process.
 
+
+#### Account Deactivation — Microsoft Entra ID
+
+Jordan Lee's account was disabled in Microsoft Entra ID to initiate the account deactivation test.
+
+![Jordan Lee Entra Account Disabled](Screenshots/08-Lifecycle-Management/Jordan-Lee-Entra-Account-Disabled.png)
+
+#### SCIM Deactivation Verification
+
+The Microsoft Entra provisioning service successfully processed the account deactivation.
+
+![Jordan Lee SCIM Disable Success](Screenshots/08-Lifecycle-Management/Jordan-Lee-SCIM-Disable-Success.png)
+
+#### Dropbox Business Account Suspension
+
+The corresponding Dropbox Business account was verified as suspended.
+
+![Jordan Lee Dropbox Account Suspended](Screenshots/08-Lifecycle-Management/Jordan-Lee-Dropbox-Account-Suspended.png)
+
+#### Account Reactivation — Microsoft Entra ID
+
+Jordan Lee's account was re-enabled in Microsoft Entra ID to initiate the reactivation test.
+
+![Jordan Lee Entra Account Reenabled](Screenshots/08-Lifecycle-Management/Jordan-Lee-Entra-Account-Reenabled.png)
+
+#### SCIM Reactivation Verification
+
+The provisioning service successfully synchronized the account reactivation. The provisioning log recorded this operation as **Update — Success**.
+
+![Jordan Lee SCIM Reactivation Success](Screenshots/08-Lifecycle-Management/Jordan-Lee-SCIM-Enable-Success.png)
+
+#### Dropbox Business Account Reactivated
+
+Jordan Lee's account was verified as active again in Dropbox Business.
+
+![Jordan Lee Dropbox Account Reactivated](Screenshots/08-Lifecycle-Management/Jordan-Lee-Dropbox-Account-Reactivated.png)
+
+
 ### Phase 8 — Provisioning Logs and Monitoring
 
 Used Microsoft Entra provisioning logs to review and validate synchronization activity.
@@ -225,6 +342,20 @@ Activities included:
 - Confirming the results of provisioning changes.
 
 ---
+
+
+#### Automatic Provisioning Logs — Jordan Lee
+
+Microsoft Entra ID provisioning logs were reviewed to monitor automated provisioning activity for Jordan Lee and validate synchronization operations.
+
+![Automatic Provisioning Logs Jordan Lee](Screenshots/09-Provisioning-Logs/Automatic-Provisioning-Logs-Jordan-Lee.png)
+
+#### SCIM Attribute Update — Successful Operation
+
+The provisioning logs were used to verify that an identity attribute update was processed successfully by the provisioning service.
+
+![SCIM Attribute Update Success](Screenshots/09-Provisioning-Logs/SCIM-Attribute-Update-Success.png)
+
 
 ## Controlled Troubleshooting and Failure Injection
 
@@ -283,6 +414,55 @@ The troubleshooting exercise demonstrated that:
 
 ---
 
+
+### Troubleshooting Evidence — Failure Injection and Remediation
+
+The following screenshots document the controlled SCIM attribute-mapping failure, its impact on Dropbox Business, and the corrective actions performed.
+
+#### 1. Incorrect Surname Attribute Mapping
+
+The `name.familyName` mapping was intentionally changed from `surname` to `givenName` to introduce an identity-data synchronization error.
+
+![Incorrect Surname Attribute Mapping](Screenshots/10-Troubleshooting/SCIM-Incorrect-Surname-Attribute-Mapping.png)
+
+#### 2. Modified Attribute Configuration
+
+The modified mapping was reviewed before executing Provision on Demand for Alex Carter.
+
+![Incorrect Mapping Modified Attribute](Screenshots/10-Troubleshooting/SCIM-Incorrect-Mapping-Modified-Attribute.png)
+
+#### 3. Provisioning Operation Reported Success
+
+Microsoft Entra ID reported a successful provisioning operation despite the incorrect attribute mapping.
+
+![Incorrect Mapping Provisioning Success](Screenshots/10-Troubleshooting/SCIM-Incorrect-Mapping-Provisioning-Success.png)
+
+#### 4. Incorrect Identity Data in Dropbox Business
+
+Dropbox Business displayed the incorrect name **Alex Alex**, demonstrating the impact of the mapping misconfiguration.
+
+![Incorrect Mapping Dropbox Impact](Screenshots/10-Troubleshooting/SCIM-Incorrect-Mapping-Dropbox-Impact.png)
+
+#### 5. Corrected Surname Attribute Mapping
+
+The mapping was restored to the correct source attribute, `surname`.
+
+![Corrected Surname Attribute Mapping](Screenshots/10-Troubleshooting/SCIM-Corrected-Surname-Attribute-Mapping.png)
+
+#### 6. Successful Remediation
+
+Provision on Demand was executed again after correcting the mapping. The provisioning operation completed successfully.
+
+![Surname Mapping Remediation Success](Screenshots/10-Troubleshooting/SCIM-Surname-Mapping-Remediation-Success.png)
+
+#### 7. Final Dropbox Business Verification
+
+Dropbox Business was checked to confirm that the user's name was restored to **Alex Carter**.
+
+![Dropbox Surname Remediation Verified](Screenshots/10-Troubleshooting/SCIM-Dropbox-Surname-Remediation-Verified.png)
+
+
+
 ## Final Verification
 
 The project concluded with a final review of the integration configuration and synchronized identities.
@@ -301,6 +481,36 @@ The project concluded with a final review of the integration configuration and s
 | Automatic provisioning after troubleshooting | Resumed |
 
 The final configuration confirmed that the integration was functioning as intended following the lifecycle and troubleshooting tests.
+
+
+### Final Verification Evidence
+
+The following screenshots document the final validation of the Microsoft Entra ID to Dropbox Business SCIM 2.0 integration after completing provisioning, lifecycle management, and troubleshooting.
+
+#### 1. Automatic Provisioning Service Verification
+
+The Microsoft Entra ID provisioning service was verified as running, with the initial synchronization completed successfully.
+
+![Final Automatic Provisioning Verification](Screenshots/11-Final-Verification/SCIM-Final-Automatic-Provisioning-Verification.png)
+
+#### 2. Dropbox Business User Verification
+
+Both test users, Alex Carter and Jordan Lee, were verified as active in Dropbox Business following lifecycle testing and remediation.
+
+![Final Dropbox Users Verification](Screenshots/11-Final-Verification/SCIM-Final-Dropbox-Users-Verification.png)
+
+#### 3. Dropbox Business Group Membership Verification
+
+The synchronized Dropbox Business group was verified with Alex Carter as its remaining member following Jordan Lee's removal from the source group.
+
+![Final Dropbox Group Verification](Screenshots/11-Final-Verification/SCIM-Final-Dropbox-Group-Verification.png)
+
+#### 4. User Attribute Mapping Verification
+
+The final user attribute mappings were reviewed to confirm that the correct source attributes were configured, including the restored `surname` mapping for `name.familyName`.
+
+![Final User Attribute Mappings](Screenshots/11-Final-Verification/SCIM-Final-User-Attribute-Mappings.png)
+
 
 ---
 
