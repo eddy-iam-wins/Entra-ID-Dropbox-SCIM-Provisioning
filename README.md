@@ -162,9 +162,9 @@ Reviewed and configured the mappings used to synchronize user identity informati
 
 ### User Attribute Mapping Configuration
 
-The following screenshot demonstrates the user attribute mappings configured in Microsoft Entra ID for Dropbox Business provisioning.
+The following screenshot verifies the final SCIM username attribute mapping, where the Dropbox Business `userName` attribute is mapped to the Microsoft Entra ID `mail` attribute. This configuration was validated after updating the original mapping from `userPrincipalName` to `mail`.
 
-![Dropbox User Attribute Mappings](Screenshots/05-Attribute-Mapping/Dropbox-User-Attribute-Mappings.png)
+![Verified SCIM Username Attribute Mapping](Screenshots/05-Attribute-Mapping/SCIM-Username-Mapping-Verified.png)
 
 ### Group Attribute Mapping Configuration
 
@@ -172,14 +172,8 @@ The following screenshot demonstrates the group attribute mappings used for SCIM
 
 ![Dropbox Group Attribute Mappings](Screenshots/05-Attribute-Mapping/Dropbox-Group-Attribute-Mappings.png)
 
-### Attribute Synchronization Verification
 
-The following screenshot provides evidence of the synchronized identity attributes in Dropbox Business.
-
-![SCIM Attribute Verification in Dropbox](Screenshots/05-Attribute-Mapping/SCIM-Attribute-Update-Dropbox-Verified.png)
-
-
-### Phase 5 — Automated User Provisioning
+### Phase 5 — Automated User Provisioning 
 
 Validated the creation and synchronization of two test identities:
 
@@ -209,11 +203,13 @@ The Microsoft Entra provisioning service completed the initial synchronization c
 
 ![Automatic Provisioning Initial Sync Completed](Screenshots/06-User-Provisioning/Automatic-Provisioning-Initial-Sync-Completed.png)
 
-#### Dropbox Business User Verification
+### Attribute Synchronization Verification
 
-Jordan Lee was verified as an active member in Dropbox Business following provisioning.
+The following screenshot verifies that both test identities, Alex Carter and Jordan Lee, were successfully provisioned and synchronized from Microsoft Entra ID into Dropbox Business.
 
-![Jordan Lee Active Dropbox Member](Screenshots/06-User-Provisioning/Jordan-Lee-Active-Dropbox-Member.png)
+Both accounts were confirmed as active in Dropbox Business, demonstrating successful user provisioning and identity synchronization.
+
+![Dropbox User Synchronization Verification](Screenshots/05-Attribute-Mapping/SCIM-Dropbox-Users-Synchronization-Verified.png)
 
 
 ### Phase 6 — Group Provisioning
