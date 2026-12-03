@@ -8,6 +8,11 @@ The objective was to automate the management of user accounts, groups, group mem
 
 The project includes enterprise application configuration, SCIM connectivity, attribute mapping, automated provisioning, lifecycle management, provisioning log analysis, controlled failure injection, troubleshooting, and final verification.
 
+
+
+> **\* DISCLAIMER: Alex Carter and Jordan Lee are fictional identities created exclusively for testing and demonstration purposes in this IAM lab. Both accounts are test users and do not represent real employees or individuals.**
+
+
 ### Project Objectives
 
 - Integrate Microsoft Entra ID with Dropbox Business using SCIM 2.0.
@@ -37,76 +42,43 @@ The project includes enterprise application configuration, SCIM connectivity, at
 
 ## Architecture Diagram
 
-The architecture illustrates how Microsoft Entra ID manages source identities, how the provisioning service processes assignments and attribute mappings, and how Dropbox Business receives identity lifecycle changes through SCIM 2.0.
+The following architecture diagram illustrates how Microsoft Entra ID manages source identities, how the Microsoft Entra provisioning service processes application assignments and attribute mappings, and how Dropbox Business receives automated identity lifecycle changes through SCIM 2.0 over HTTPS.
 
-```mermaid
-flowchart LR
-    subgraph SOURCE["MICROSOFT ENTRA ID"]
-        direction TB
-        A["Users and Groups"]
-        B["Application Assignments"]
-        C["Account Status"]
-    end
+![Microsoft Entra ID to Dropbox Business SCIM 2.0 Architecture](Diagrams/Entra-ID-Dropbox-SCIM-Architecture.png)
 
-    subgraph ENGINE["ENTRA PROVISIONING"]
-        direction TB
-        D["Dropbox Enterprise Application"]
-        E["Provisioning Service"]
-        F["Attribute Mappings"]
-        D --> E
-        E --> F
-    end
+The architecture demonstrates the end-to-end identity provisioning process, including user account creation, attribute synchronization, group provisioning, membership updates, account suspension, reactivation, and provisioning monitoring.
 
-    subgraph TARGET["DROPBOX BUSINESS"]
-        direction TB
-        G["User Accounts"]
-        H["Groups and Memberships"]
-        I["Active / Suspended Status"]
-    end
-
-    A --> D
-    B --> D
-    C --> D
-
-    F -->|"SCIM 2.0 over HTTPS"| G
-    F -->|"Group Synchronization"| H
-    F -->|"Lifecycle Updates"| I
-
-    E -.-> J["Provisioning Logs"]
-    J -.-> K["Monitoring and Troubleshooting"]
-
-    style SOURCE fill:#e8f1ff,stroke:#3273c5,color:#17365d
-    style ENGINE fill:#f0eaff,stroke:#8055b5,color:#39235c
-    style TARGET fill:#e5f6ee,stroke:#27936b,color:#174c38
-    style J fill:#fff4d9,stroke:#c99b36,color:#604713
-    style K fill:#fff4d9,stroke:#c99b36,color:#604713
-```
 
 ### Architecture Components
 
 **1. Microsoft Entra ID — Identity Source**
 
-Microsoft Entra ID maintains the source identities, group memberships, application assignments, and account status used by the provisioning integration.
+Microsoft Entra ID serves as the centralized identity platform, managing source users, security groups, application assignments, and account status used by the provisioning integration.
 
 **2. Entra Enterprise Application**
 
-The Dropbox Business enterprise application provides the configuration interface for application assignments, provisioning settings, and attribute mappings.
+The Dropbox Business enterprise application provides the integration configuration for user and group assignments, SCIM provisioning settings, attribute mappings, and synchronization scope.
 
 **3. Microsoft Entra Provisioning Service**
 
-The provisioning service evaluates identities within the configured synchronization scope, processes attribute mappings, and performs provisioning operations against the target application.
+The Microsoft Entra provisioning service automatically processes assigned identities, evaluates attribute mappings, and synchronizes user accounts and group memberships with Dropbox Business.
 
 **4. SCIM 2.0 over HTTPS**
 
-SCIM provides the standardized interface used to synchronize identity information and lifecycle changes with Dropbox Business.
+System for Cross-domain Identity Management (SCIM) 2.0 provides the standardized protocol used to exchange identity information between Microsoft Entra ID and Dropbox Business.
 
 **5. Dropbox Business — Target Application**
 
-Dropbox Business receives the provisioned users, groups, membership changes, and account-status updates.
+Dropbox Business receives provisioned users, synchronized groups, membership changes, attribute updates, and account lifecycle changes initiated through Microsoft Entra ID.
 
-**6. Monitoring and Troubleshooting**
+**6. Identity Lifecycle Management**
 
-Microsoft Entra provisioning logs and Provision on Demand provide visibility into synchronization activity, troubleshooting results, and verification.
+The integration demonstrates automated identity lifecycle operations, including user provisioning, attribute updates, account suspension, account reactivation, and group membership removal.
+
+**7. Monitoring and Troubleshooting**
+
+Microsoft Entra provisioning logs and Provision on Demand provide visibility into synchronization activity, provisioning results, attribute mapping errors, remediation, and final verification.
+
 
 ---
 
